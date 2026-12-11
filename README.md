@@ -10,7 +10,7 @@ The source code is divided up into 3 files.
 
 **runner.c**: A basic PICO runner that compiles to PIC (shellcode). Mostly taken directly from the Tradecraft Garden. Intended to demonstrate the functionality of the PICO: it places a breakpoint on the `VirtualFree()` API just before it gets called.
 
-To build the PICO by itself, run `make pico`. To build the example runner and link it with the PICO, run `make runner`. Both commands will work as long as you have MinGW GCC and a `crystal-palace` directory with all of the CPL executables needed. 
+To build the PICO by itself, run `make pico`. To build the example runner and link it with the PICO, run `make runner`. Both commands will work as long as you have MinGW GCC and an installed copy of Crystal Palace in your path.
 
 The resulting shellcode will be written to `out/runner.bin`, and it seamlessly hooks `VirtualFree()` to pop up a dialog box when executed:
 
