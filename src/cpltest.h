@@ -1,3 +1,6 @@
+#include <windows.h>
+#include "tcg.h"
+
 #define ASSERT(expr, message) ((expr) ? (void) (0) : dprintf("Assertion failed: %s (%s)", #expr, #message))
 #define MAXTESTS 256
 

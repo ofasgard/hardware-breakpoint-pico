@@ -21,8 +21,8 @@ runner: dirs libtcg pico make_runner.spec src/runner.c
 	cpl build ./make_runner.spec x64 out/runner.bin
 
 tester: dirs libtcg libcpltest runner make_tester.spec src/runner.c
-	$(CC_64) -DWIN_X64 $(CFLAGS) -c src/breakpoint_hook.c -o bin/breakpoint_hook.o
-	$(CC_64) -DWIN_X64 $(CFLAGS) -c src/payload.c -o bin/payload.o
+	$(CC_64) -DWIN_X64 $(CFLAGS) -DCPLTESTS -c src/breakpoint_hook.c -o bin/breakpoint_hook.o
+	$(CC_64) -DWIN_X64 $(CFLAGS) -DCPLTESTS -c src/payload.c -o bin/payload.o
 	cpl build ./make_pico.spec x64 out/hwbp_pico.test.o
 	cpl build ./make_tester.spec x64 out/tester.bin
 
